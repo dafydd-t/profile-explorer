@@ -3,6 +3,7 @@
 !*/
 !.gitignore
 !.github/workflows/*.yml
+!.github/dependabot.yml
 !*.go
 !go.mod
 !go.sum
