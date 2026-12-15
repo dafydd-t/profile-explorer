@@ -1,0 +1,22 @@
+# Allowlist: ignore everything, then admit project files.
+*
+!*/
+!.gitignore
+!.github/workflows/*.yml
+!*.go
+!go.mod
+!go.sum
+!gcx-extension.yaml
+!.goreleaser.yaml
+!.golangci.yaml
+!mise.toml
+!README.md
+!LICENSE
+!docs/*.png
+!scripts/*.sh
+
+# Never commit builds, secrets or local state, even under an admitted name.
+bin/
+dist/
+.env*
+*.local.*
