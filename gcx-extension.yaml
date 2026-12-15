@@ -1,0 +1,33 @@
+name: profile-explorer
+version: 0.1.0
+description: Interactive terminal flamegraph explorer for Pyroscope profiles
+minGCXVersion: 1.11.0
+platforms:
+  - os: darwin
+    arch: arm64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_darwin_arm64.tar.gz
+    bin: profile-explorer
+  - os: darwin
+    arch: amd64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_darwin_amd64.tar.gz
+    bin: profile-explorer
+  - os: linux
+    arch: arm64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_linux_arm64.tar.gz
+    bin: profile-explorer
+  - os: linux
+    arch: amd64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_linux_amd64.tar.gz
+    bin: profile-explorer
+  - os: windows
+    arch: arm64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_windows_arm64.zip
+    bin: profile-explorer.exe
+  - os: windows
+    arch: amd64
+    url: https://github.com/dafydd-t/profile-explorer/releases/download/v0.1.0/profile-explorer_windows_amd64.zip
+    bin: profile-explorer.exe
+  # Local development: go build -o bin/profile-explorer . && gcx ext install .
+  - os: "*"
+    arch: "*"
+    path: bin/profile-explorer

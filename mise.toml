@@ -1,0 +1,25 @@
+[tools]
+go = "1.27"
+golangci-lint = "2.15.0"
+goreleaser = "2.13.3"
+
+[tasks.build]
+description = "Build the extension into bin/"
+run = "go build -o bin/profile-explorer ."
+
+[tasks.test]
+description = "Run the tests"
+run = "go test -race ./..."
+
+[tasks.lint]
+description = "Lint and check formatting"
+run = "golangci-lint run ./..."
+
+[tasks.gate]
+description = "Everything CI runs"
+depends = ["lint", "test"]
+run = "goreleaser check"
+
+[tasks.release-prep]
+description = "Point the manifest at a version's release assets: mise run release-prep 0.2.0"
+run = "scripts/release-prep.sh"

@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # gcx installs from the manifest at the tag, so a tag whose manifest
+      # names another version would install the wrong assets.
+      - name: Check the manifest matches the tag
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          got="$(sed -n 's/^version: //p' gcx-extension.yaml)"
+          if [ "$got" != "$want" ]; then
+            echo "::error::gcx-extension.yaml has version $got, tag is $GITHUB_REF_NAME: run scripts/release-prep.sh $want and retag"
+            exit 1
+          fi
+          grep -q "releases/download/$GITHUB_REF_NAME/" gcx-extension.yaml || {
+            echo "::error::gcx-extension.yaml URLs do not point at $GITHUB_REF_NAME"
+            exit 1
+          }
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
